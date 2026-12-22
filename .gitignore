@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.firebase/
+.firebaserc
+.venv/
+__pycache__/
+.DS_Store
+
+# source text and intermediate word lists
+transcript.txt
+unique_words.txt
