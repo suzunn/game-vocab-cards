@@ -1,4 +1,5 @@
-import re
+from word_processing import clean_text, get_unique_words
+
 import sys
 import os
 import codecs
@@ -8,21 +9,6 @@ if os.name == 'nt':
     sys.stdout = codecs.getwriter('utf-8')(sys.stdout.buffer, 'strict')
     sys.stderr = codecs.getwriter('utf-8')(sys.stderr.buffer, 'strict')
 
-def clean_text(text):
-    """Metni temizle: noktalama, rakamlar, özel karakterler çıkar"""
-    text = text.lower()
-    text = re.sub(r'[^a-z\s]', ' ', text)
-    text = re.sub(r'\s+', ' ', text)
-    return text
-
-def get_unique_words(text):
-    """Benzersiz kelime listesini oluştur"""
-    words = text.split()
-    words = [word for word in words if len(word) > 2]
-    unique_words = sorted(set(words))
-    return unique_words
-
-# Dosyayı oku
 print("Dosya okunuyor...")
 with open('transcript.txt', 'r', encoding='utf-8') as f:
     text = f.read()

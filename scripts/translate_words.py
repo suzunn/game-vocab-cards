@@ -1,4 +1,5 @@
-import re
+from word_processing import clean_text, get_unique_words
+
 import csv
 import time
 import sys
@@ -11,25 +12,6 @@ if os.name == 'nt':
     import codecs
     sys.stdout = codecs.getwriter('utf-8')(sys.stdout.buffer, 'strict')
     sys.stderr = codecs.getwriter('utf-8')(sys.stderr.buffer, 'strict')
-
-def clean_text(text):
-    """Metni temizle: noktalama, rakamlar, özel karakterler çıkar"""
-    # Tüm karakterleri küçük harfe çevir
-    text = text.lower()
-    # Sadece harfleri ve boşlukları tut
-    text = re.sub(r'[^a-z\s]', ' ', text)
-    # Birden fazla boşluğu tek boşluğa çevir
-    text = re.sub(r'\s+', ' ', text)
-    return text
-
-def get_unique_words(text):
-    """Benzersiz kelime listesini oluştur"""
-    words = text.split()
-    # Çok kısa kelimeleri filtrele (1-2 harf)
-    words = [word for word in words if len(word) > 2]
-    # Benzersiz kelimeleri al ve alfabetik sırala
-    unique_words = sorted(set(words))
-    return unique_words
 
 def translate_batch_with_gemini(api_key, words):
     """Gemini API ile kelimeleri toplu olarak çevir ve CEFR seviyelerini al"""
